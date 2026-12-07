@@ -42,7 +42,7 @@ public class TemplatesRooms : MonoBehaviour
 
     public Transform ItemLookingAt;
 
-    public List<int> itemsInWorld;
+    public List<Item> itemsInWorld;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -66,6 +66,19 @@ public class TemplatesRooms : MonoBehaviour
         GameObject q = Instantiate(Shop, transform.position, transform.rotation);
         q.transform.parent = roomHolder;
         GoerCalculate.me.Reset();
+    }
+
+    public bool CheckForID(int check)
+    {
+       // bool a = false;
+        for(int i = 0; i < itemsInWorld.Count; i++)
+        {
+            if(itemsInWorld[i].ID == check)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void RemakeRooms(){

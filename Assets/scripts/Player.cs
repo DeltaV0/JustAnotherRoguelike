@@ -54,6 +54,10 @@ public class Player : MonoBehaviour
 
     public List<Bullet> PlayerBullets = new List<Bullet>();
 
+    //public int iframes;
+
+    public SpriteRenderer[] sprs;
+
     //public LineRenderer LOSline;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -86,7 +90,6 @@ public class Player : MonoBehaviour
             aud.pitch = Random.Range(0.8f, 1.2f);
             aud.PlayOneShot(audio[0], 0.3f);
             timer = stats.FireSpeed;
-            rb.linearVelocity += (new Vector2(transform.position.x, transform.position.y) - (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition)) * stats.Damage * 1f;
             for (int i = 0; i < shots; i++) {
             ammo--;
             GameObject bullet = (GameObject)Instantiate(bulletPrefab, transform.position, transform.rotation);
@@ -94,6 +97,8 @@ public class Player : MonoBehaviour
             Vector2 aimDirection = new Vector2(transform.position.x, transform.position.y) - (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
             float aimAngle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg + 90f + Random.Range(-1f * (innacuracy * 0.5f), (innacuracy * 0.5f));
+
+            rb.linearVelocity += (new Vector2(Mathf.Cos((aimAngle - 90f) * Mathf.Deg2Rad), Mathf.Sin((aimAngle - 90f) * Mathf.Deg2Rad))) * stats.Damage * fireForce * 0.5f;
 
             bullet.GetComponent<Rigidbody2D>().rotation = aimAngle;
 
@@ -133,6 +138,7 @@ public class Player : MonoBehaviour
     public void Hurt(float d){
         health -= d;
         CameraMover.me.shake += d * 0.25f;
+        DashTimer[1] = (int)(d * 50);
         if(d > 0.25f){
         StartCoroutine(ouch(d));
         }
@@ -151,14 +157,16 @@ public class Player : MonoBehaviour
     }
 
     IEnumerator Death(){
-        Time.timeScale = 0.1f;
+        Time.timeScale = 0f;
         ImpactFrame.color = new Color(1, 0.25f, 0.25f, 1);
-        for(int i = 0; i < 10; i++){
-            Black.color = new Color(0, 0, 0, ((float)i / 10));
-            yield return new WaitForSecondsRealtime(0.1f);
-        }
-        ImpactFrame.color = new Color(1, 0.25f, 0.25f, 0);
+        Black.color = new Color(0, 0, 0, 1);
+        AudioListener.pause = true;
+        yield return new WaitForSecondsRealtime(1f);
+       // ImpactFrame.color = new Color(1, 0.25f, 0.25f, 0);
+       // yield return new WaitForSecondsRealtime(1f);
         Time.timeScale = 1;
+        AudioListener.pause = false;
+        Cursor.visible = true;
         SceneManager.LoadSceneAsync("Death");
     }
 
@@ -187,6 +195,12 @@ public class Player : MonoBehaviour
         if (DashTimer[1] > 0) {
             DashTimer[1]--;
         }
+
+        for(int i = 0; i < sprs.Length; i++)
+        {
+            sprs[i].color = new Color(sprs[i].color.r, sprs[i].color.g, sprs[i].color.b, 1 - (DashTimer[1]/5 % 2));
+        }
+        AmmoCircle.color = new Color(AmmoCircle.color.r, AmmoCircle.color.g, AmmoCircle.color.b, (float)(1f - (DashTimer[1]/5 % 2)) * 0.5f);
         if (ReloadTimer > 0) {
             ReloadTimer--;
         }
@@ -210,6 +224,16 @@ public class Player : MonoBehaviour
         if (collision.collider.CompareTag("Coin"))
         {
             stats.Money++;
+            collision.gameObject.GetComponent<CoinPull>().Collect();
+            Destroy(collision.gameObject);
+        }
+
+        if (collision.collider.CompareTag("HealthPack"))
+        {
+            if(health < stats.MaxHealth)
+            {
+                health += Mathf.Clamp(0f, 1f, stats.MaxHealth - health);
+            }
             collision.gameObject.GetComponent<CoinPull>().Collect();
             Destroy(collision.gameObject);
         }

@@ -59,7 +59,7 @@ public class Generator : MonoBehaviour
         CurrentRoom = Rooms[0];
         Debug.Log("init");
 
-        for(int i = 0; i < 7 + (PlayerStats.me.Level * 3); i++){
+        for(int i = 0; i < 3 + (PlayerStats.me.Level * 3); i++){
             
             OldPos = (Vector2)transform.position;
             

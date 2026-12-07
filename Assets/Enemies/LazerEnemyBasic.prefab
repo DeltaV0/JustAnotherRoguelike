@@ -286,7 +286,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5221467010530988011}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 0.38
   m_Speed: 1.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -295,8 +295,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 0
   m_AutoRepath: 1
-  m_Height: 0.15
-  m_BaseOffset: 0.18
+  m_Height: 1
+  m_BaseOffset: 0.35
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!50 &6743161794286407648
@@ -315,7 +315,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 2
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f9984296e7383c3499169dec9cc28627, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -344,6 +344,7 @@ MonoBehaviour:
   agent: {fileID: 7695058521397439953}
   room: {fileID: 0}
   Coin: {fileID: 7569131320396160966, guid: 3525ec3a3fc422a4590b407842c82426, type: 3}
+  HealthPack: {fileID: 7569131320396160966, guid: 42358a3c398cba444980171ace81ccfe, type: 3}
   moveSpeed: 1
   healparts: {fileID: 7868396368810698457}
   aud: {fileID: 807708879167634951}
@@ -361,16 +362,20 @@ MonoBehaviour:
   speedMult: 0
   rederobjs: []
   Drawers: []
+  MinLevel: 2
   timer: 50
   healthBar: {fileID: 6278133280638873348}
   AItimer: 0
+  smart: 0
   AIType: 0
   averageMaxShootTimer: 250
   AISpeed: 19000000c9000000
   turnspeed: 0.05
   CanSeePlayer: 0
+  PlayerInCenterOfTarget: 0
   waitaftershooting: 0
   constantRot: 0
+  maximumVisionAngle: 45
   Patterns:
   - fireForce: 0
     innacuracy: 1

@@ -46,8 +46,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prevHit: []
+  prevHitPos: []
   lr: {fileID: 1440041461866801412}
   Damage: 0
+  Origin: {x: 0, y: 0, z: 0}
 --- !u!120 &1440041461866801412
 LineRenderer:
   serializedVersion: 2
@@ -92,7 +94,7 @@ LineRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 6
   m_Positions: []
   m_Parameters:
     serializedVersion: 3

@@ -70,11 +70,11 @@ public class Item : MonoBehaviour
 
         for(int i = 0; i < PlayerStats.me.Items.Count; i++){
             //if(PlayerStats.me.Items[i] == ID){
-                price += (int)(priceInflation * 0.75f);
+                price += (int)(priceInflation * 0.4f);
             //}
         }
         price += (int)(priceInflation * 0.1f * PlayerStats.me.Level);
-        if((unique && TemplatesRooms.me.itemsInWorld.Contains(ID))){
+        if((unique && TemplatesRooms.me.CheckForID(ID))){
             GameObject e = Instantiate(Prefabs.me.Misc[0], transform.position, Quaternion.identity);
             e.transform.parent = TemplatesRooms.me.roomHolder;
             Destroy(gameObject);
@@ -86,7 +86,7 @@ public class Item : MonoBehaviour
             e.transform.parent = TemplatesRooms.me.roomHolder;
             Destroy(gameObject);
         }
-        TemplatesRooms.me.itemsInWorld.Add(ID);
+        TemplatesRooms.me.itemsInWorld.Add(this);
         InitVectorDrawers();
         selectorPositions[0] = new Vector3(-0.25f, 0.25f, 0f) + transform.position;
         selectorPositions[1] = new Vector3(0.25f, 0.25f, 0f) + transform.position;
@@ -226,7 +226,7 @@ public class Item : MonoBehaviour
     }
 
     void Buy(){
-        TemplatesRooms.me.itemsInWorld.Remove(ID);
+        TemplatesRooms.me.itemsInWorld.Remove(this);
         TemplatesRooms.me.LookingAtItem = false;
         PlayerStats.me.Money -= price;
         PlayerStats.me.Items.Add(ID);
@@ -274,6 +274,18 @@ public class Item : MonoBehaviour
             }
             //do the hardcoded effect i guess
         }
+
+        for(int i = 0; i < TemplatesRooms.me.itemsInWorld.Count; i++)
+        {
+            //price = basePrice;
+
+            //for(int i = 0; i < PlayerStats.me.Items.Count; i++){
+            //if(PlayerStats.me.Items[i] == ID){
+                    TemplatesRooms.me.itemsInWorld[i].price += (int)(TemplatesRooms.me.itemsInWorld[i].priceInflation * 0.4f);
+            //}
+           // }
+        }
+
         Destroy(gameObject);
     }
 }

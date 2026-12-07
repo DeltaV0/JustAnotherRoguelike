@@ -948,7 +948,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 2
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f9984296e7383c3499169dec9cc28627, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -977,6 +977,7 @@ MonoBehaviour:
   agent: {fileID: 5009434596842810576}
   room: {fileID: 0}
   Coin: {fileID: 7569131320396160966, guid: 3525ec3a3fc422a4590b407842c82426, type: 3}
+  HealthPack: {fileID: 7569131320396160966, guid: 42358a3c398cba444980171ace81ccfe, type: 3}
   moveSpeed: 1
   healparts: {fileID: 8931166354089380848}
   aud: {fileID: 8898878120951116912}
@@ -996,16 +997,20 @@ MonoBehaviour:
   speedMult: 0
   rederobjs: []
   Drawers: []
+  MinLevel: 1
   timer: 50
   healthBar: {fileID: 6269242078972064987}
   AItimer: 0
+  smart: 0
   AIType: 0
   averageMaxShootTimer: 150
   AISpeed: 19000000c9000000
   turnspeed: 0.05
   CanSeePlayer: 0
+  PlayerInCenterOfTarget: 0
   waitaftershooting: 0
   constantRot: 0
+  maximumVisionAngle: 360
   Patterns:
   - fireForce: 5
     innacuracy: 1

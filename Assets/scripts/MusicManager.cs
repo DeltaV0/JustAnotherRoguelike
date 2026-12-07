@@ -13,6 +13,9 @@ public class MusicManager : MonoBehaviour
     void Start()
     {
         me = this;
+        aud[0].Play();
+        aud[1].Play();
+        aud[2].Play();
     }
 
     // Update is called once per frame

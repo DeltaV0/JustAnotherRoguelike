@@ -28,6 +28,7 @@ public class ShootingEnemy : BasicEnemy
     public float turnspeed;
 
     public bool CanSeePlayer;
+    public bool PlayerInCenterOfTarget;
 
     
 
@@ -41,6 +42,8 @@ public class ShootingEnemy : BasicEnemy
     
 
     public float constantRot;
+
+    public float maximumVisionAngle;
 
     [System.Serializable]
     public class BulletPattern{
@@ -84,7 +87,7 @@ public class ShootingEnemy : BasicEnemy
             cost += (int)(cost * 0.5f);
         }
         health = maxHealth;
-        if(room.budget - cost < 0){
+        if(room.budget - cost < 0 || PlayerStats.me.Level < MinLevel){
             if(room.budget > 0){
                 TemplatesRooms.me.player.enemiesInRoom.Remove(this);
                 GameObject e = Instantiate(Prefabs.me.Misc[1], transform.position, Quaternion.identity);
@@ -103,6 +106,7 @@ public class ShootingEnemy : BasicEnemy
         agent.updateUpAxis = false;
         agent.updatePosition = false;
         InitVectorDrawers();
+        timer = (int)((UnityEngine.Random.Range(averageMaxShootTimer / 1.5f,averageMaxShootTimer * 1.5f)));
         
     }
 
@@ -113,7 +117,15 @@ public class ShootingEnemy : BasicEnemy
             Instantiate(Prefabs.me.enemyDeath[0], transform.position, transform.rotation);
             room.enemyCount--;
             for(int i = 0; i < Random.Range(1, cost * 2); i++){
-                GameObject bullet = (GameObject)Instantiate(Coin, transform.position, transform.rotation);
+                GameObject bullet = null;
+                if(Random.Range(0f, 1f) < 0.05f)
+                {
+                    bullet = (GameObject)Instantiate(HealthPack, transform.position, transform.rotation);
+                } else
+                {
+                    bullet = (GameObject)Instantiate(Coin, transform.position, transform.rotation);
+                }
+                
                 bullet.transform.parent = TemplatesRooms.me.roomHolder;
                 bullet.GetComponent<Rigidbody2D>().rotation = UnityEngine.Random.Range(0, 360f);
                 bullet.GetComponent<Rigidbody2D>().AddForce(new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * 1f * PlayerStats.me.Damage, Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * 1f * PlayerStats.me.Damage), ForceMode2D.Impulse);
@@ -131,7 +143,7 @@ public class ShootingEnemy : BasicEnemy
             AItimer = Random.Range(AISpeed[0], AISpeed[1]);
             AIType = UnityEngine.Random.Range(0, 3);
             if(AIType == 1){
-                agent.SetDestination(new Vector3(UnityEngine.Random.Range(-10f, 10f), UnityEngine.Random.Range(-10f, 10f), 0) + room.transform.position);
+                agent.SetDestination(new Vector3(UnityEngine.Random.Range(-7f, 7f), UnityEngine.Random.Range(-7f, 7f), 0) + room.transform.position);
             }
         }
         
@@ -142,7 +154,7 @@ public class ShootingEnemy : BasicEnemy
        
         
 
-        if (timer <= 0)
+        if (timer <= 0 && !CanSeePlayer && PlayerInCenterOfTarget)
         {
             
             StartCoroutine(Fire(currentPattern));
@@ -159,7 +171,7 @@ public class ShootingEnemy : BasicEnemy
     }
 
     IEnumerator Fire(int pattern){
-        timer = (int)((averageMaxShootTimer + UnityEngine.Random.Range(-10, 10)) / speedMult);
+        timer = (int)((averageMaxShootTimer + UnityEngine.Random.Range(averageMaxShootTimer * -0.1f - 1, averageMaxShootTimer * 0.1f + 1)) / speedMult);
         for(int q = 0; q < Patterns[pattern].burstSize; q++){
             
             aud.pitch = UnityEngine.Random.Range(0.8f, 1.2f);
@@ -175,6 +187,7 @@ public class ShootingEnemy : BasicEnemy
             if(!Patterns[pattern].LazerOneShotType){
             bullet.GetComponent<Rigidbody2D>().rotation = rb.rotation + UnityEngine.Random.Range(-1f * (Patterns[pattern].innacuracy * 0.5f), (Patterns[pattern].innacuracy * 0.5f))  + (Mathf.Lerp(Patterns[pattern].BurstMinMaxAngle[0], Patterns[pattern].BurstMinMaxAngle[1], (float)q / ((float)Patterns[pattern].burstSize - 0.99f)) + Mathf.Lerp(Patterns[pattern].ShotMinMaxAngle[0], Patterns[pattern].ShotMinMaxAngle[1], (float)i / ((float)Patterns[pattern].shots - 0.99f)));
 
+            rb.linearVelocity += (new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation - 90f) * Mathf.Deg2Rad), Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation - 90f) * Mathf.Deg2Rad))) * bullet.GetComponent<Bullet>().damage * 2f;
 
             bullet.GetComponent<Rigidbody2D>().AddForce(new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * Patterns[pattern].fireForce, Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * Patterns[pattern].fireForce), ForceMode2D.Impulse);
             bullet.GetComponent<Bullet>().player = false;
@@ -213,8 +226,10 @@ public class ShootingEnemy : BasicEnemy
 
         if(!CanSeePlayer){
             aimDirectionP = new Vector3(transform.root.position.x, transform.root.position.y, 0) - TemplatesRooms.me.player.transform.position - (Vector3)(TemplatesRooms.me.player.rb.linearVelocity * 0.75f * (Vector3.Distance(transform.position, TemplatesRooms.me.player.transform.position) * 0.1f) );
-
+            PlayerInCenterOfTarget = (Mathf.Abs(rb.rotation - (Mathf.Atan2(aimDirectionP.y, aimDirectionP.x) * Mathf.Rad2Deg + 90f))) < maximumVisionAngle;
+            Debug.Log(Mathf.Abs(rb.rotation - (Mathf.Atan2(aimDirectionP.y, aimDirectionP.x) * Mathf.Rad2Deg + 90f)));
         } else {
+            PlayerInCenterOfTarget = false;
            // Debug.Log("blind");
             if(agent.path.corners.Length > 1){
                 aimDirectionP = new Vector3(transform.root.position.x, transform.root.position.y, 0) - (Vector3)agent.path.corners[1];
@@ -224,10 +239,11 @@ public class ShootingEnemy : BasicEnemy
         }
         float aimAngleP = Mathf.Atan2(aimDirectionP.y, aimDirectionP.x) * Mathf.Rad2Deg + 90f;
         if(constantRot == 0){
-            rb.angularVelocity = (rb.rotation - (Mathf.LerpAngle(rb.rotation+ 180f, aimAngleP + 180f, turnspeed * speedMult) - 180f)) * -30f;
+            rb.angularVelocity = (rb.rotation - (Mathf.LerpAngle(rb.rotation+ 180f, aimAngleP + 180f, turnspeed * speedMult * (((health/maxHealth) / 2) + 0.5f)) - 180f)) * -30f;
         } else {
            // rb.rotation += constantRot;
-            rb.angularVelocity = constantRot;
+            rb.angularVelocity = 0;
+            transform.eulerAngles = new Vector3(0, 0, transform.eulerAngles.z + constantRot);
         }
 
         if(waitaftershooting > 0){
@@ -245,16 +261,18 @@ public class ShootingEnemy : BasicEnemy
         
         //rb.rotation = Mathf.LerpAngle(rb.rotation, aimAngleP, 0.1f);
         
-        //agent.nextPosition = transform.position;
-        if (timer > 0 && !CanSeePlayer) {
+        agent.nextPosition = transform.position;
+        if (timer > 0) {
             timer--;
         }
         if (AItimer > 0) {
             AItimer--;
         }
+        
         }
+
         Vector3 GoalVelocity = agent.desiredVelocity;
-        if (true)
+        if (true && !CanSeePlayer)
         {
             Vector3 closP = TemplatesRooms.me.player.LOScol.ClosestPoint(transform.position);
             Vector3 p = (transform.position - closP).normalized / ((transform.position - closP).sqrMagnitude + 1);
@@ -267,6 +285,7 @@ public class ShootingEnemy : BasicEnemy
                 GoalVelocity += p2 * 5f;
             }
         }
-        rb.linearVelocity = Vector3.Lerp((Vector3)rb.linearVelocity, GoalVelocity * speedMult * (Stunned ? 0f : 1f) * (health/maxHealth), 0.05f);
+        
+        rb.linearVelocity = Vector3.Lerp((Vector3)rb.linearVelocity, GoalVelocity * speedMult * (Stunned ? 0f : 1f) * (((health/maxHealth) / 2) + 0.5f), 0.05f);
     }
 }

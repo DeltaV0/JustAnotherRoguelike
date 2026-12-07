@@ -555,8 +555,8 @@ NavMeshAgent:
   m_GameObject: {fileID: 6733414213494840667}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
-  m_Speed: 1
+  m_Radius: 0.32
+  m_Speed: 1.58
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -564,8 +564,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 0
   m_AutoRepath: 1
-  m_Height: 0.15
-  m_BaseOffset: 0.18
+  m_Height: 0.64
+  m_BaseOffset: 0.08
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!50 &3258664860484997770
@@ -584,7 +584,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 2
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f9984296e7383c3499169dec9cc28627, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -672,6 +672,7 @@ MonoBehaviour:
   agent: {fileID: 4116966289151206077}
   room: {fileID: 0}
   Coin: {fileID: 7569131320396160966, guid: 3525ec3a3fc422a4590b407842c82426, type: 3}
+  HealthPack: {fileID: 7569131320396160966, guid: 42358a3c398cba444980171ace81ccfe, type: 3}
   moveSpeed: 0
   healparts: {fileID: 3819848517830414975}
   aud: {fileID: 8868948488782803216}
@@ -691,6 +692,7 @@ MonoBehaviour:
   speedMult: 0
   rederobjs: []
   Drawers: []
+  MinLevel: 3
   maxHealTimer: 250
   healthBar: {fileID: 8957206686486725768}
   healtimer: 0

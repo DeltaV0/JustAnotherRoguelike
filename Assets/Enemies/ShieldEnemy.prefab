@@ -543,7 +543,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 2
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f9984296e7383c3499169dec9cc28627, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -574,21 +574,32 @@ MonoBehaviour:
   Coin: {fileID: 7569131320396160966, guid: 3525ec3a3fc422a4590b407842c82426, type: 3}
   moveSpeed: 1
   healparts: {fileID: 6746734453895756768}
-  timer: 50
-  healthBar: {fileID: 6683302227191734444}
-  AItimer: 0
-  innacuracy: 1
-  fireForce: 10
-  bulletPrefab: {fileID: 5584421973790788568, guid: 52d8224fca2835b4695f41afc0d83b29, type: 3}
-  shots: 1
-  AIType: 0
-  averageMaxShootTimer: 150
-  AISpeed: 64000000fb000000
-  turnspeed: 0.025
   aud: {fileID: 2222646182842082519}
   audio:
   - {fileID: 8300000, guid: 757212a79e30b4e4e97d27c7430539c8, type: 3}
   - {fileID: 8300000, guid: 83cc074a249e2fb409ecbb3d2758fd1a, type: 3}
+  cost: 0
+  Burning: 0
+  collider: []
+  colours: []
+  LineMat: {fileID: 0}
+  Stunned: 0
+  speedMult: 0
+  rederobjs: []
+  Drawers: []
+  timer: 50
+  healthBar: {fileID: 6683302227191734444}
+  AItimer: 0
+  smart: 0
+  AIType: 0
+  averageMaxShootTimer: 150
+  AISpeed: 64000000fb000000
+  turnspeed: 0.025
+  CanSeePlayer: 0
+  waitaftershooting: 0
+  constantRot: 0
+  Patterns: []
+  currentPattern: 0
 --- !u!61 &4162554333116940067
 BoxCollider2D:
   m_ObjectHideFlags: 0

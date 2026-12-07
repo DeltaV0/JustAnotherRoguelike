@@ -234,7 +234,7 @@ public class Bullet : MonoBehaviour
             if (collision.collider.CompareTag("Enemy"))
             {
                 hitEnemy = collision.transform.root.gameObject.GetComponent<EnemyIdentifier>();
-                collision.transform.root.gameObject.GetComponent<Rigidbody2D>().linearVelocity += gameObject.GetComponent<Rigidbody2D>().linearVelocity * 0.1f;
+                collision.transform.root.gameObject.GetComponent<Rigidbody2D>().linearVelocity += gameObject.GetComponent<Rigidbody2D>().linearVelocity * damage * 0.1f;
                 
                 
                 if(bounces <= 0){

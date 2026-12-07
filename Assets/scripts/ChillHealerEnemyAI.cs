@@ -41,7 +41,7 @@ public class ChillHealerEnemyAI : BasicEnemy
             cost += (int)(cost * 0.5f);
         }
         health = maxHealth;
-        if(room.budget - cost < 0){
+        if(room.budget - cost < 0 || PlayerStats.me.Level < MinLevel){
             TemplatesRooms.me.player.enemiesInRoom.Remove(this);
             GameObject e = Instantiate(Prefabs.me.Misc[1], transform.position, Quaternion.identity);
             e.transform.GetComponent<ItemSpawner>().room = room;

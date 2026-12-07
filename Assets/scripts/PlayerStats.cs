@@ -97,6 +97,7 @@ public class PlayerStats : MonoBehaviour
     void Start()
     {
         me = this;
+        //Cursor.visible = false;
     }
 
     // Update is called once per frame

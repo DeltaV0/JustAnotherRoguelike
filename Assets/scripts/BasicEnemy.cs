@@ -13,6 +13,7 @@ public class BasicEnemy : MonoBehaviour
     public Room room;
 
     public GameObject Coin;
+    public GameObject HealthPack;
 
     public float moveSpeed;
 
@@ -41,6 +42,8 @@ public class BasicEnemy : MonoBehaviour
     //private List<Vector2> vectors = new List<Vector2>();
 
     public List<LineRenderer> Drawers = new List<LineRenderer>();
+
+    public int MinLevel;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

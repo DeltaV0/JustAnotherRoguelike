@@ -193,7 +193,7 @@ public class Room : MonoBehaviour
     }
 
     IEnumerator SpawnEnemies(){
-        for(int i = 0; i < UnityEngine.Random.Range(1, (PlayerStats.me.Level * 4) + 1); i++){
+        for(int i = 0; i < UnityEngine.Random.Range(1, (PlayerStats.me.Level * 5) + 1); i++){
                     bool placed = false;
                     Vector3 RandomPos;
                     while(!placed){
@@ -214,7 +214,7 @@ public class Room : MonoBehaviour
                             
                         }
                     }
-                    yield return new WaitForSecondsRealtime(0.1f);
+                    yield return new WaitForSecondsRealtime(0.01f);
                     
                 }
     }

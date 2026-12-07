@@ -339,7 +339,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 2
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f9984296e7383c3499169dec9cc28627, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -375,29 +375,27 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cee77b963f8d05b4cada1abada205c21, type: 3}
   - {fileID: 8300000, guid: 83cc074a249e2fb409ecbb3d2758fd1a, type: 3}
   cost: 1
+  Burning: 0
+  collider: []
+  colours: []
+  LineMat: {fileID: 0}
+  Stunned: 0
+  speedMult: 0
+  rederobjs: []
+  Drawers: []
   timer: 50
   healthBar: {fileID: 2231204519482557709}
   AItimer: 0
-  innacuracy: 0
-  fireForce: 10
-  bulletPrefab: {fileID: 4625762336560739311, guid: 644638078cda2294b85981bca5acd37a, type: 3}
-  shots: 1
+  smart: 0
   AIType: 0
   averageMaxShootTimer: 250
   AISpeed: 19000000c9000000
   turnspeed: 0.025
   CanSeePlayer: 0
-  LazerOneShotType: 1
   waitaftershooting: 0
-  burstSize: 1
-  BurstSpeed: 0
-  BurstMinMaxAngle:
-  - 0
-  - 0
-  ShotMinMaxAngle:
-  - 0
-  - 0
   constantRot: 0
+  Patterns: []
+  currentPattern: 0
 --- !u!61 &6901442854008368594
 BoxCollider2D:
   m_ObjectHideFlags: 0

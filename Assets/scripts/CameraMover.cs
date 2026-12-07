@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CameraMover : MonoBehaviour
 {
@@ -13,10 +14,14 @@ public class CameraMover : MonoBehaviour
     public Vector3 campos;
 
     public float shake;
+
+    public Transform cursor;
+    public Image AmmoCircle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        me = this;   
+        me = this; 
+        Time.timeScale = 1;
     }
 
     void Update(){
@@ -29,7 +34,14 @@ public class CameraMover : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        
+        cursor.localPosition = new Vector3(Input.mousePosition.x - 640, Input.mousePosition.y - 360, 0f);
+        if(TemplatesRooms.me.player.ReloadTimer <= 0){
+            //AmmoCircle.fillMethod = Image.FillMethod.Vertical;
+            AmmoCircle.fillAmount = Mathf.Lerp(AmmoCircle.fillAmount, (float)((float)TemplatesRooms.me.player.ammo / (float)TemplatesRooms.me.player.stats.MaxAmmo), 0.1f);
+        } else {
+          //  AmmoCircle.fillMethod = Image.FillMethod.Radial360;
+            AmmoCircle.fillAmount = Mathf.Lerp(AmmoCircle.fillAmount, 1f - (float)((float)TemplatesRooms.me.player.ReloadTimer / (float)TemplatesRooms.me.player.stats.MaxReload), 0.25f);
+        }
         if(WorldMap){
             float moveX = Input.GetAxisRaw ("Horizontal");
 		    float moveY = Input.GetAxisRaw ("Vertical");
