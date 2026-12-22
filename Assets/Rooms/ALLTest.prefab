@@ -6717,10 +6717,10 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 58f9761ff722fdc43b26d3b8456a1720, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6a303c030fa31044eb3d5bb68432467b, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
-  m_Pitch: 0.75
+  m_Volume: 0.25
+  m_Pitch: 1
   Loop: 0
   Mute: 0
   Spatialize: 0

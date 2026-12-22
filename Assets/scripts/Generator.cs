@@ -174,7 +174,7 @@ public class Generator : MonoBehaviour
             Rooms[i].transform.parent = roomHolder;
             
         }
-        yield return new WaitForSecondsRealtime(0.1f);
+        yield return new WaitForSecondsRealtime(1f);
         //TemplatesRooms.me.rooms = Rooms;
         GetFarthestRoom().SpawnExit();
         GetFarthestRoom().RoomType = 0;

@@ -35,12 +35,14 @@ public class CameraMover : MonoBehaviour
     void FixedUpdate()
     {
         cursor.localPosition = new Vector3(Input.mousePosition.x - 640, Input.mousePosition.y - 360, 0f);
+        if(TemplatesRooms.me.player != null){
         if(TemplatesRooms.me.player.ReloadTimer <= 0){
             //AmmoCircle.fillMethod = Image.FillMethod.Vertical;
             AmmoCircle.fillAmount = Mathf.Lerp(AmmoCircle.fillAmount, (float)((float)TemplatesRooms.me.player.ammo / (float)TemplatesRooms.me.player.stats.MaxAmmo), 0.1f);
         } else {
           //  AmmoCircle.fillMethod = Image.FillMethod.Radial360;
             AmmoCircle.fillAmount = Mathf.Lerp(AmmoCircle.fillAmount, 1f - (float)((float)TemplatesRooms.me.player.ReloadTimer / (float)TemplatesRooms.me.player.stats.MaxReload), 0.25f);
+        }
         }
         if(WorldMap){
             float moveX = Input.GetAxisRaw ("Horizontal");
@@ -72,7 +74,9 @@ public class CameraMover : MonoBehaviour
             }
             campos = transform.position;
         } else {
-            transform.position = Vector3.Lerp(transform.position, new Vector3(0, 0, -10), 0.1f);
+            //Time.timeScale = 1f;
+            //Debug.Log("XX");
+            transform.position = Vector3.Lerp(transform.position, GetAverageRoomPosition() + new Vector3(0, 0, -10f), 0.1f);
             cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, GetFarthestRoom() + 8f, 0.1f);
             campos = transform.position;
         }
@@ -83,10 +87,20 @@ public class CameraMover : MonoBehaviour
     public float GetFarthestRoom(){
         float q = 0;
         for(int i = 0; i < Generator.me.Rooms.Count; i++){
-            if(Vector3.Distance(Generator.me.Rooms[i].transform.position, Generator.me.Rooms[0].transform.position) > q){
-                q = Vector3.Distance(Generator.me.Rooms[i].transform.position, Generator.me.Rooms[0].transform.position);
+            if(Vector3.Distance(Generator.me.Rooms[i].transform.position, /*Generator.me.Rooms[0].transform.position*/transform.position) > q){
+                q = Vector3.Distance(Generator.me.Rooms[i].transform.position, transform.position);
             }
         }
+        return q;
+    }
+    public Vector3 GetAverageRoomPosition(){
+        Vector3 q = Vector3.zero;
+        for(int i = 0; i < Generator.me.Rooms.Count; i++){
+           // if(Vector3.Distance(Generator.me.Rooms[i].transform.position, Generator.me.Rooms[0].transform.position) > q){
+                q += Generator.me.Rooms[i].transform.position;
+           // }
+        }
+        q /= Generator.me.Rooms.Count;
         return q;
     }
 }
