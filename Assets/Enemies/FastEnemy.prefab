@@ -588,7 +588,10 @@ MonoBehaviour:
   constantRot: 0
   maximumVisionAngle: 45
   Patterns:
-  - fireForce: 15
+  - startSpeed: 15
+    endSpeed: 15
+    accelSpeed: 0
+    lifespan: -1
     innacuracy: 5
     bulletPrefab: {fileID: 5584421973790788568, guid: ff6fe815b81202c4fb93ae462caa4397, type: 3}
     shots: 1
@@ -602,6 +605,7 @@ MonoBehaviour:
     - 0
     - 0
   currentPattern: 0
+  maxTargetingRange: 100
 --- !u!61 &7005640835464320813
 BoxCollider2D:
   m_ObjectHideFlags: 0

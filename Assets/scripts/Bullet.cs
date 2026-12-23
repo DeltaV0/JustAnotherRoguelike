@@ -39,18 +39,50 @@ public class Bullet : MonoBehaviour
     public float fireLevel;
 
     private EnemyIdentifier hitEnemy;
+
+    public float startSpeed;
+    public float endSpeed;
+    public float accelSpeed;
+
+    public int lifeSpan;
+
+    public int MaxLifespan = -1;
+
+    public Vector2 initialVectors;
+
+    public bool dontDieToCollisions;
+
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
+    }
+    public void init(){
         hitEnemy = null;
         bnce = false;
         //bounces = 2;
         initVel = rb.linearVelocity.magnitude;
+        initialVectors = rb.linearVelocity.normalized;
+        lifeSpan = MaxLifespan;
+        rb.linearVelocity = new Vector2(initialVectors.x * (startSpeed + 0.01f), initialVectors.y * (startSpeed + 0.01f));
+
+       // if( startSpeed != endSpeed){
+                   // rb.linearVelocity = new Vector2(initialVectors.x * (startSpeed + 0.01f), initialVectors.y * (startSpeed + 0.01f));
+
+        //}
+    }
+
+    public void SetBulletAccelleration(float start, float end, float speedAcc){
+        startSpeed = start;
+        endSpeed = end;
+        accelSpeed = speedAcc;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
+        initialVectors = rb.linearVelocity.normalized;
         if(bnce){
             if(hitEnemy != null){
                 hitEnemy.AI.health -= damage;
@@ -75,11 +107,16 @@ public class Bullet : MonoBehaviour
         {
             Burn();
         }
-            aud.pitch = Random.Range(0.8f, 1.2f);
+        if(aud != null){
+        aud.pitch = Random.Range(0.8f, 1.2f);
             aud.PlayOneShot(audio[0], 0.1f);
+        }
+            
             bounces--;
             bnce = false;
         }
+        
+        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, new Vector2(initialVectors.x * endSpeed, initialVectors.y * endSpeed), accelSpeed);
         
         if(InvFrames > 0){
             col.enabled = false;
@@ -94,8 +131,10 @@ public class Bullet : MonoBehaviour
         Vector2 aimDirectionP = new Vector2(transform.root.position.x, transform.root.position.y) - (new Vector2(transform.root.position.x, transform.root.position.y) - rb.linearVelocity * 4);
 
         float aimAngleP = Mathf.Atan2(aimDirectionP.y, aimDirectionP.x) * Mathf.Rad2Deg + 90f;
+        if(rb.linearVelocity.magnitude > 0){
+                    transform.rotation = Quaternion.Euler(0, 0, aimAngleP);
 
-        transform.rotation = Quaternion.Euler(0, 0, aimAngleP);
+        }
         rb.angularVelocity = 0;
         if(Owner == null){
             trail.Stop();
@@ -105,11 +144,45 @@ public class Bullet : MonoBehaviour
         }
         if(player){
             if(TemplatesRooms.me.player != null && HomingStrength > 0 && TemplatesRooms.me.player.enemiesInRoom.Count > 0){
-                rb.linearVelocity = Vector2.LerpUnclamped(rb.linearVelocity, ((Vector2)(transform.position) - (Vector2)(FindNearestEnemy().transform.position)).normalized * initVel * -1, HomingStrength);
+                rb.linearVelocity = Vector2.LerpUnclamped(rb.linearVelocity, ((Vector2)(transform.position) - (Vector2)(FindNearestEnemy().transform.position)).normalized * rb.linearVelocity.magnitude * -1, HomingStrength);
             }
         } else {
-            if(TemplatesRooms.me.player != null){
-        rb.linearVelocity = Vector2.LerpUnclamped(rb.linearVelocity, ((Vector2)(transform.position) - (Vector2)(TemplatesRooms.me.player.transform.position)).normalized * initVel * -1, HomingStrength);
+            if(TemplatesRooms.me.player != null && HomingStrength > 0){
+        rb.linearVelocity = Vector2.LerpUnclamped(rb.linearVelocity, ((Vector2)(transform.position) - (Vector2)(TemplatesRooms.me.player.transform.position)).normalized * rb.linearVelocity.magnitude * -1, HomingStrength);
+            }
+        }
+        if(MaxLifespan != -1){
+            lifeSpan--;
+            if(lifeSpan <= 0){
+                if(trail != null){
+                    trail.Stop();
+                    trail.transform.parent = TemplatesRooms.me.roomHolder;
+                    trail.transform.localScale = new Vector3(1, 1, 1);}
+                
+                    if (player)
+                {
+                    TemplatesRooms.me.player.PlayerBullets.Remove(this);
+                }
+                if(player && PlayerStats.me.Zaplevel > 0){
+            Zap();
+        }
+            if(explosionLevel > 0){
+                SpawnExplosion();
+            }
+            if(acidLevel > 0){
+                SpawnAcid();
+            }
+            if (fireLevel > 0)
+            {
+            Burn();
+            }
+            if(aud != null){
+            aud.pitch = Random.Range(0.8f, 1.2f);
+            aud.PlayOneShot(audio[0], 0.1f);
+            }
+            
+            DesParts();
+                Destroy(gameObject);
             }
         }
         
@@ -203,14 +276,19 @@ public class Bullet : MonoBehaviour
         GameObject g = Instantiate(Prefabs.me.Misc[2], transform.position, transform.rotation);
         g.transform.parent = TemplatesRooms.me.roomHolder;
     }
+    public void DesParts(){
+        GameObject g = Instantiate(Prefabs.me.Misc[4], transform.position, transform.rotation);
+        g.transform.parent = TemplatesRooms.me.roomHolder;
+    }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
         InvFrames = 1;
+        initVel = rb.linearVelocity.magnitude;
         if (collision.collider.CompareTag("Wall") || collision.collider.CompareTag("Respawn") || collision.collider.CompareTag("Coin"))
         {
             
-            if(bounces <= 0){
+            if(bounces <= 0 && !dontDieToCollisions){
                 trail.Stop();
                     trail.transform.parent = TemplatesRooms.me.roomHolder;
                     trail.transform.localScale = new Vector3(1, 1, 1);
@@ -237,7 +315,7 @@ public class Bullet : MonoBehaviour
                 collision.transform.root.gameObject.GetComponent<Rigidbody2D>().linearVelocity += gameObject.GetComponent<Rigidbody2D>().linearVelocity * damage * 0.1f;
                 
                 
-                if(bounces <= 0){
+                if(bounces <= 0 && !dontDieToCollisions){
                     trail.Stop();
                     trail.transform.parent = TemplatesRooms.me.roomHolder;
                     trail.transform.localScale = new Vector3(1, 1, 1);
@@ -270,9 +348,11 @@ public class Bullet : MonoBehaviour
             {
                 collision.gameObject.GetComponent<Rigidbody2D>().linearVelocity += gameObject.GetComponent<Rigidbody2D>().linearVelocity * 0.1f;
                 collision.gameObject.GetComponent<Player>().Hurt(damage);
+                if(damage > 0){
                 collision.gameObject.GetComponent<Player>().aud.PlayOneShot(collision.gameObject.GetComponent<Player>().audio[1], 0.25f);
+                }
                 //collision.gameObject.GetComponent<Player>().animator.SetTrigger("Hit");
-                if(bounces <= 0){
+                if(bounces <= 0 && !dontDieToCollisions){
                     trail.Stop();
                     trail.transform.parent = TemplatesRooms.me.roomHolder;
                     trail.transform.localScale = new Vector3(1, 1, 1);

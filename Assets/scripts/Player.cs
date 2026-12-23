@@ -113,6 +113,10 @@ public class Player : MonoBehaviour
             bullet.GetComponent<Bullet>().explosionPower = stats.explosionPower;
             bullet.GetComponent<Bullet>().fireLevel = stats.FireLength;
             bullet.GetComponent<Bullet>().Owner = gameObject;
+            bullet.GetComponent<Bullet>().MaxLifespan = -1;
+            bullet.GetComponent<Bullet>().SetBulletAccelleration(fireForce, fireForce, 1f);
+            bullet.GetComponent<Bullet>().init();
+
 
             PlayerBullets.Add(bullet.GetComponent<Bullet>());
             //bullet.GetComponent<Bullet>().flaming = burningBullets;

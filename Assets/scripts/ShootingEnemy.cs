@@ -47,7 +47,11 @@ public class ShootingEnemy : BasicEnemy
 
     [System.Serializable]
     public class BulletPattern{
-        public float fireForce;
+        //public float fireForce; //<< remove soon!
+        public float startSpeed;
+        public float endSpeed;
+        public float accelSpeed;
+        public int lifespan = -1;
         public float innacuracy;
         public GameObject bulletPrefab;
         public int shots;
@@ -62,6 +66,8 @@ public class ShootingEnemy : BasicEnemy
     public BulletPattern[] Patterns;
 
     public int currentPattern;
+
+    public float maxTargetingRange;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -154,7 +160,7 @@ public class ShootingEnemy : BasicEnemy
        
         
 
-        if (timer <= 0 && !CanSeePlayer && PlayerInCenterOfTarget)
+        if (timer <= 0 && !CanSeePlayer && PlayerInCenterOfTarget && Vector2.Distance(rb.position, TemplatesRooms.me.player.transform.position) < maxTargetingRange)
         {
             
             StartCoroutine(Fire(currentPattern));
@@ -189,10 +195,13 @@ public class ShootingEnemy : BasicEnemy
 
             rb.linearVelocity += (new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation - 90f) * Mathf.Deg2Rad), Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation - 90f) * Mathf.Deg2Rad))) * bullet.GetComponent<Bullet>().damage * 2f;
 
-            bullet.GetComponent<Rigidbody2D>().AddForce(new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * Patterns[pattern].fireForce, Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * Patterns[pattern].fireForce), ForceMode2D.Impulse);
+            bullet.GetComponent<Rigidbody2D>().AddForce(new Vector2(Mathf.Cos((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * 1f, Mathf.Sin((bullet.GetComponent<Rigidbody2D>().rotation + 90f) * Mathf.Deg2Rad) * 1f), ForceMode2D.Impulse);
             bullet.GetComponent<Bullet>().player = false;
+            bullet.GetComponent<Bullet>().MaxLifespan = Patterns[pattern].lifespan;
             //bullet.GetComponent<Bullet>().damage = 1;
             bullet.GetComponent<Bullet>().Owner = gameObject;
+            bullet.GetComponent<Bullet>().SetBulletAccelleration(Patterns[pattern].startSpeed, Patterns[pattern].endSpeed, Patterns[pattern].accelSpeed);
+            bullet.GetComponent<Bullet>().init();
             //bullet.GetComponent<Bullet>().flaming = burningBullets;
             //bullet.GetComponent<Bullet>().enemytype = gameObject;
             } else {

@@ -607,6 +607,10 @@ MonoBehaviour:
   maximumVisionAngle: 90
   Patterns:
   - fireForce: 20
+    startSpeed: 20
+    endSpeed: 20
+    accelSpeed: 0
+    lifespan: -1
     innacuracy: 45
     bulletPrefab: {fileID: 7804036928687882743, guid: 01e938bbe3ab0044abb868fd913ad1a6, type: 3}
     shots: 1
