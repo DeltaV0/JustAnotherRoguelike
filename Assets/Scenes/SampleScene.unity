@@ -447,8 +447,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxReload: 100
   MaxHealth: 10
-  MoveSpeed: 6
-  FireSpeed: 22
+  MoveSpeed: 7.5
+  FireSpeed: 18
   DashCooldown: 50
   Money: 0
   homingPower: 0
@@ -520,6 +520,7 @@ MonoBehaviour:
   - {fileID: 7284306137311387924, guid: 80610e5c80b1ce448a88085b1fa98cfb, type: 3}
   - {fileID: 2070138826571859089, guid: adb344bc4de830a4e9f70af62f5c40bb, type: 3}
   - {fileID: 8980160531307147891, guid: 0301938d6b5e1044e87a40da690d2b6e, type: 3}
+  - {fileID: 3349094665881762180, guid: b0b6b407bc71e814c93550271248f809, type: 3}
   All:
   - {fileID: 7232700895531875981, guid: bb8c74346ce71c4469241ac3e2fea80c, type: 3}
   - {fileID: 7075655672749605357, guid: 4eeb684d04fac0b42af66dd6147513f8, type: 3}
@@ -531,6 +532,7 @@ MonoBehaviour:
   - {fileID: 7284306137311387924, guid: 80610e5c80b1ce448a88085b1fa98cfb, type: 3}
   - {fileID: 2070138826571859089, guid: adb344bc4de830a4e9f70af62f5c40bb, type: 3}
   - {fileID: 8980160531307147891, guid: 0301938d6b5e1044e87a40da690d2b6e, type: 3}
+  - {fileID: 3349094665881762180, guid: b0b6b407bc71e814c93550271248f809, type: 3}
   ChinaEnemies: []
   Items:
   - {fileID: 5306699281065898318, guid: 841b0b3c3dbd7404aac16cbf7ea91a43, type: 3}

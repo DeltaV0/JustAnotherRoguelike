@@ -298,8 +298,10 @@ public class Bullet : MonoBehaviour
                 }
                 Destroy(gameObject);
             } else {
-                
-                bnce = true;
+                if(dontDieToCollisions){
+                    bnce = true;
+                }
+               
                 rb.linearVelocity = Vector2.Reflect(collision.relativeVelocity.normalized, collision.GetContact(0).normal.normalized) * initVel * -1;
                 InvFrames = 1;
             }
@@ -322,7 +324,9 @@ public class Bullet : MonoBehaviour
                 TemplatesRooms.me.player.PlayerBullets.Remove(this);
                 Destroy(gameObject);
                 } else {
-                bnce = true;
+                if(dontDieToCollisions){
+                    bnce = true;
+                }
                 rb.linearVelocity = Vector2.Reflect(collision.relativeVelocity.normalized, collision.GetContact(0).normal.normalized) * initVel * -1;
                 InvFrames = 1;
                 }
@@ -337,7 +341,9 @@ public class Bullet : MonoBehaviour
                     TemplatesRooms.me.player.PlayerBullets.Remove(this);
                     Destroy(gameObject);
                 } else {
-                bnce = true;
+                if(dontDieToCollisions){
+                    bnce = true;
+                }
                 rb.linearVelocity = Vector2.Reflect(collision.relativeVelocity.normalized, collision.GetContact(0).normal.normalized) * initVel * -1;
                 InvFrames = 1;
                 }
@@ -358,7 +364,9 @@ public class Bullet : MonoBehaviour
                     trail.transform.localScale = new Vector3(1, 1, 1);
                 Destroy(gameObject);
                 } else {
-                bnce = true;
+                if(dontDieToCollisions){
+                    bnce = true;
+                }
                 rb.linearVelocity = Vector2.Reflect(collision.relativeVelocity.normalized, collision.GetContact(0).normal.normalized) * initVel * -1;
                 InvFrames = 1;
                 }
