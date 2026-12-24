@@ -95,12 +95,14 @@ public class CameraMover : MonoBehaviour
     }
     public Vector3 GetAverageRoomPosition(){
         Vector3 q = Vector3.zero;
+        if(Generator.me.Rooms.Count > 0){
         for(int i = 0; i < Generator.me.Rooms.Count; i++){
            // if(Vector3.Distance(Generator.me.Rooms[i].transform.position, Generator.me.Rooms[0].transform.position) > q){
                 q += Generator.me.Rooms[i].transform.position;
            // }
         }
         q /= Generator.me.Rooms.Count;
+        }
         return q;
     }
 }

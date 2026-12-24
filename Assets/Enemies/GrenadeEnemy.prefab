@@ -695,7 +695,7 @@ MonoBehaviour:
   speedMult: 0
   rederobjs: []
   Drawers: []
-  MinLevel: 1
+  MinLevel: 3
   timer: 50
   healthBar: {fileID: 1602423446310905776}
   AItimer: 0

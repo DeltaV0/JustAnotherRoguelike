@@ -48,9 +48,9 @@ public class Room : MonoBehaviour
         budget = (2 * PlayerStats.me.Level) + UnityEngine.Random.Range(-1, (int)(PlayerStats.me.Level * 1.25f));
         Visited = false;
         if(Obsticles.Length != 0){
-        if(UnityEngine.Random.Range(0, 2) == 0){
+        if(UnityEngine.Random.Range(0, 1) == 0){
             CanBeItemRoom = false;
-            for(int i = 0; i < UnityEngine.Random.Range(1, 3); i++){
+            for(int i = 0; i < UnityEngine.Random.Range(0, 3); i++){
                 Obsticles[UnityEngine.Random.Range(0, Obsticles.Length)].SetActive(true);
             }
         }
@@ -197,8 +197,8 @@ public class Room : MonoBehaviour
                     bool placed = false;
                     Vector3 RandomPos;
                     while(!placed){
-                        RandomPos.x = UnityEngine.Random.Range(-7.5f, 7.5f);
-                        RandomPos.y = UnityEngine.Random.Range(-7.5f, 7.5f);
+                        RandomPos.x = UnityEngine.Random.Range(-7f, 7f);
+                        RandomPos.y = UnityEngine.Random.Range(-7f, 7f);
                         RandomPos.z = 0;
                         if(Physics2D.OverlapCircle(new Vector2(RandomPos.x, RandomPos.y) + (Vector2)transform.position, 0.75f, LayerMask.GetMask("Wall")) == null){
                             placed = true;

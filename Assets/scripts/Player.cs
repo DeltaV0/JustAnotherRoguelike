@@ -58,6 +58,8 @@ public class Player : MonoBehaviour
 
     public SpriteRenderer[] sprs;
 
+    public ParticleSystem damageParts;
+
     //public LineRenderer LOSline;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -76,6 +78,10 @@ public class Player : MonoBehaviour
     }
 
     void Update(){
+        var em = damageParts.emission;
+        em.rateOverDistance = 0f;
+        em.rateOverTime = (1f - (((float)health + ((float)stats.MaxHealth/2f)) / (float)stats.MaxHealth)) * 2f;
+
         UpdateStats();
         if(!CameraMover.me.WorldMap && !PauseManager.me.paused){
         //LOSline.SetPosition(0, transform.position);

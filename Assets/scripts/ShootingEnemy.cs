@@ -81,7 +81,7 @@ public class ShootingEnemy : BasicEnemy
         
         if(UnityEngine.Random.Range(0, 11) == 0 && PlayerStats.me.Level > 1){
             GameObject bullet = (GameObject)Instantiate(Prefabs.me.additions[0], transform.position, transform.rotation);
-            bullet.transform.GetChild(0).gameObject.GetComponent<Shield>().owner = gameObject;
+            bullet.GetComponent<Shield>().owner = gameObject;
             cost += (int)(cost * 0.25f);
         }
         if(UnityEngine.Random.Range(0, 13) == 0 && PlayerStats.me.Level > 2){

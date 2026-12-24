@@ -4846,6 +4846,7 @@ GameObject:
   - component: {fileID: 4465037428518256014}
   - component: {fileID: 7046649820604954822}
   - component: {fileID: 6897707564853811464}
+  - component: {fileID: 7297433748668543403}
   m_Layer: 3
   m_Name: EnemyGrenade
   m_TagString: Untagged
@@ -5032,3 +5033,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!208 &7297433748668543403
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5584421973790788568}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 0
+  m_Extents: {x: 0.75, y: 0.5, z: 0.75}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
